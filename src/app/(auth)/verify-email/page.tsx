@@ -1,13 +1,34 @@
 "use client";
 
 import { useSearchParams, useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { authService } from "@/services/auth.service";
 import { Card, CardContent, CardTitle, CardDescription, Button } from "@/components/ui";
 import { CheckCircle2, AlertCircle, Loader2, Zap } from "lucide-react";
 import Link from "next/link";
 
+/**
+ * `useSearchParams` opts the subtree out of static prerendering, so the reader
+ * lives in a child under Suspense. Without the boundary the production build
+ * fails while prerendering this route.
+ */
 export default function VerifyEmailPage() {
+  return (
+    <Suspense fallback={<VerifyEmailFallback />}>
+      <VerifyEmailContent />
+    </Suspense>
+  );
+}
+
+function VerifyEmailFallback() {
+  return (
+    <div className="min-h-screen flex items-center justify-center bg-background p-4">
+      <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
+    </div>
+  );
+}
+
+function VerifyEmailContent() {
   const params = useSearchParams();
   const token = params.get("token") ?? "";
   const router = useRouter();

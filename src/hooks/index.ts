@@ -28,6 +28,9 @@ export const queryKeys = {
   dailyChart: (days: number) => ["daily-chart", days] as const,
   monthlyChart: (months: number) => ["monthly-chart", months] as const,
   recentRequests: (limit: number) => ["recent-requests", limit] as const,
+  systemOverview: ["system-overview"] as const,
+  systemDailyChart: (days: number) => ["system-daily-chart", days] as const,
+  systemMonthlyChart: (months: number) => ["system-monthly-chart", months] as const,
 };
 
 // ─── User hooks ───────────────────────────────────────────────────────────────
@@ -221,5 +224,31 @@ export function useRecentRequests(limit = 20) {
     queryFn: () =>
       dashboardService.recentRequests(limit).then((r) => r.data.data),
     refetchInterval: 30_000,
+  });
+}
+
+// ─── Staff-only system hooks ──────────────────────────────────────────────────
+//
+// These read the system-wide endpoints. The equivalents above are scoped to the
+// signed-in user, so an admin screen must not use them to show global figures.
+
+export function useSystemOverview() {
+  return useQuery({
+    queryKey: queryKeys.systemOverview,
+    queryFn: () => dashboardService.systemOverview().then((r) => r.data.data),
+  });
+}
+
+export function useSystemDailyChart(days = 30) {
+  return useQuery({
+    queryKey: queryKeys.systemDailyChart(days),
+    queryFn: () => dashboardService.systemDailyChart(days).then((r) => r.data.data),
+  });
+}
+
+export function useSystemMonthlyChart(months = 6) {
+  return useQuery({
+    queryKey: queryKeys.systemMonthlyChart(months),
+    queryFn: () => dashboardService.systemMonthlyChart(months).then((r) => r.data.data),
   });
 }

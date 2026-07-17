@@ -121,6 +121,14 @@ export interface UsageSummary {
   avg_response_ms: number;
 }
 
+/** Staff-only system-wide totals. Unlike DashboardOverview this has no
+ *  user or subscription, because it does not describe a single account. */
+export interface SystemOverview {
+  usage: UsageSummary;
+  api_keys_active: number;
+  users_total: number;
+}
+
 export interface DailyChartPoint {
   date: string;
   count: number;

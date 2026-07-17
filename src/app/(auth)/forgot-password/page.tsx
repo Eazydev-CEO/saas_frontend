@@ -2,14 +2,12 @@
 
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { forgotPasswordSchema, type ForgotPasswordInput, resetPasswordSchema, type ResetPasswordInput } from "@/lib/validations";
+import { forgotPasswordSchema, type ForgotPasswordInput } from "@/lib/validations";
 import { authService } from "@/services/auth.service";
 import { Button, Input, Label, Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui";
 import Link from "next/link";
 import { useState } from "react";
 import { CheckCircle2, Loader2 } from "lucide-react";
-import { useRouter, useSearchParams } from "next/navigation";
-import { toast } from "sonner";
 
 // ─── Forgot Password ──────────────────────────────────────────────────────────
 

@@ -4,9 +4,8 @@ import { DashboardShell } from "@/components/layout/dashboard-shell";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, Badge, Button, Skeleton } from "@/components/ui";
 import { usePlans, useMySubscription, useSubscribe, useCancelSubscription } from "@/hooks";
 import { formatDate, getPlanColor, cn, formatNumber } from "@/lib/utils";
-import { Check, Loader2, AlertTriangle } from "lucide-react";
+import { Check, Loader2 } from "lucide-react";
 import { useState } from "react";
-import { toast } from "sonner";
 
 export default function SubscriptionsPage() {
   const { data: plans, isLoading: plansLoading } = usePlans();

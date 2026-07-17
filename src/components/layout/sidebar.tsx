@@ -9,9 +9,10 @@ import {
 import { cn } from "@/lib/utils";
 import { useAuthStore } from "@/store/auth.store";
 import { useUIStore } from "@/store/ui.store";
+import { useMySubscription } from "@/hooks";
 import { authService } from "@/services/auth.service";
 import { tokenStorage } from "@/lib/api-client";
-import { Avatar, AvatarFallback, Badge } from "@/components/ui";
+import { Avatar, AvatarFallback } from "@/components/ui";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import { getPlanColor } from "@/lib/utils";
@@ -40,6 +41,12 @@ export function Sidebar() {
   const { user, logout } = useAuthStore();
   const { sidebarOpen, toggleSidebar } = useUIStore();
   const router = useRouter();
+  const { data: subscription } = useMySubscription();
+
+  // Read the real plan. This badge used to be hardcoded to "FREE", so a
+  // subscriber was shown the wrong tier on every page.
+  const planSlug = subscription?.plan?.slug;
+  const planName = subscription?.plan?.name ?? "";
 
   const handleLogout = async () => {
     const refresh = tokenStorage.getRefresh();
@@ -118,9 +125,11 @@ export function Sidebar() {
             <div className="flex-1 min-w-0">
               <p className="text-sm font-medium truncate">{user?.full_name || user?.email}</p>
               <div className="flex items-center gap-1.5">
-                <span className={cn("text-[10px] font-medium px-1.5 py-0.5 rounded-full", getPlanColor("free"))}>
-                  FREE
-                </span>
+                {planSlug && (
+                  <span className={cn("text-[10px] font-medium px-1.5 py-0.5 rounded-full", getPlanColor(planSlug))}>
+                    {planName.toUpperCase()}
+                  </span>
+                )}
               </div>
             </div>
           )}

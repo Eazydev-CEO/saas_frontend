@@ -7,11 +7,35 @@ import { resetPasswordSchema, type ResetPasswordInput } from "@/lib/validations"
 import { authService } from "@/services/auth.service";
 import { Button, Input, Label, Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui";
 import { Loader2, CheckCircle2, AlertCircle } from "lucide-react";
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import Link from "next/link";
-import { toast } from "sonner";
 
+/**
+ * `useSearchParams` opts the subtree out of static prerendering, so the reader
+ * lives in a child under Suspense. Without the boundary the production build
+ * fails while prerendering this route.
+ */
 export default function ResetPasswordPage() {
+  return (
+    <Suspense fallback={<ResetPasswordFallback />}>
+      <ResetPasswordForm />
+    </Suspense>
+  );
+}
+
+function ResetPasswordFallback() {
+  return (
+    <AuthShell>
+      <Card>
+        <CardContent className="pt-8 pb-8 flex justify-center">
+          <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
+        </CardContent>
+      </Card>
+    </AuthShell>
+  );
+}
+
+function ResetPasswordForm() {
   const params = useSearchParams();
   const token = params.get("token") ?? "";
   const router = useRouter();

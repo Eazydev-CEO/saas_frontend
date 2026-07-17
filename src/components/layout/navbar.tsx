@@ -1,6 +1,6 @@
 "use client";
 
-import { Bell, Moon, Sun, Menu, Search } from "lucide-react";
+import { Bell, Moon, Sun, Menu } from "lucide-react";
 import { useTheme } from "next-themes";
 import { Button } from "@/components/ui";
 import { useUIStore } from "@/store/ui.store";

@@ -1,6 +1,32 @@
 # SaaS Frontend Dashboard
 
-A production-grade Next.js 15 dashboard for the SaaS Backend API. Dark/light mode, real API integration, JWT auth with automatic refresh, full analytics charts, subscription management, and API key management.
+[![CI](https://github.com/Eazydev-CEO/saas_frontend/actions/workflows/ci.yml/badge.svg)](https://github.com/Eazydev-CEO/saas_frontend/actions/workflows/ci.yml)
+[![Next.js 15](https://img.shields.io/badge/next.js-15-000000.svg)](https://nextjs.org/)
+[![React 19](https://img.shields.io/badge/react-19-61DAFB.svg)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/typescript-5-3178C6.svg)](https://www.typescriptlang.org/)
+
+A Next.js 15 dashboard for the [SaaS Backend API](https://github.com/Eazydev-CEO/saas-backend-api):
+JWT auth with automatic token refresh, subscription and API-key management, and
+usage analytics. Dark and light themes throughout.
+
+This is the frontend half of a pair. It talks to a real Django REST API — there
+are no mock responses — so the backend must be running for it to show data.
+
+---
+
+## Screenshots
+
+Captured from the production build running against the live API.
+
+| Dashboard | Analytics |
+|---|---|
+| ![Dashboard showing request volume, success rate, and current subscription](docs/screenshots/dashboard-dark.png) | ![Analytics page with a 30-day request trend and a success/error breakdown](docs/screenshots/analytics-light.png) |
+
+| Landing page | Profile |
+|---|---|
+| ![Public landing page listing the platform features](docs/screenshots/landing-dark.png) | ![Profile page with personal details, password change, and active sessions](docs/screenshots/profile-dark.png) |
+
+Every page in both themes: [`docs/screenshots/`](docs/screenshots/).
 
 ---
 
@@ -38,6 +64,11 @@ npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000).
+
+Port 3000 is not incidental: the backend's default `CORS_ALLOWED_ORIGINS` lists
+`localhost:3000` and `127.0.0.1:3000`. If you serve this app from another port,
+add that origin to the backend's `.env` too, or every request fails in the
+browser as a network error while the API itself looks healthy.
 
 ### With Docker
 

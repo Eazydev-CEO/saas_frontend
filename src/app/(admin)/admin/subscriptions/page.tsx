@@ -1,7 +1,7 @@
 "use client";
 
 import { DashboardShell } from "@/components/layout/dashboard-shell";
-import { Card, CardContent, CardHeader, CardTitle, Badge, Skeleton } from "@/components/ui";
+import { Card, CardContent, Badge, Skeleton } from "@/components/ui";
 import { AuthGuard } from "@/components/layout/guards";
 import { usePlans } from "@/hooks";
 import { formatNumber, getPlanColor, cn } from "@/lib/utils";

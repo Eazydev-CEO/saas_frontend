@@ -12,6 +12,7 @@ import type {
   DailyChartPoint,
   MonthlyChartPoint,
   RecentRequest,
+  SystemOverview,
 } from "@/types";
 
 // ─── Users ────────────────────────────────────────────────────────────────────
@@ -87,5 +88,20 @@ export const dashboardService = {
   recentRequests: (limit = 20) =>
     api.get<APISuccess<RecentRequest[]>>("/dashboard/requests/recent/", {
       params: { limit },
+    }),
+
+  // Staff only. These aggregate across every user; everything above is scoped
+  // to the caller.
+  systemOverview: () =>
+    api.get<APISuccess<SystemOverview>>("/dashboard/system/overview/"),
+
+  systemDailyChart: (days = 30) =>
+    api.get<APISuccess<DailyChartPoint[]>>("/dashboard/system/usage/daily/", {
+      params: { days },
+    }),
+
+  systemMonthlyChart: (months = 6) =>
+    api.get<APISuccess<MonthlyChartPoint[]>>("/dashboard/system/usage/monthly/", {
+      params: { months },
     }),
 };

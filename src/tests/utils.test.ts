@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from "vitest";
+import { describe, it, expect, beforeEach } from "vitest";
 import { tokenStorage } from "@/lib/api-client";
 import { formatNumber, formatDate, getStatusColor, getMethodColor } from "@/lib/utils";
 
@@ -23,6 +23,15 @@ describe("formatNumber", () => {
   it("formats thousands as K", () => expect(formatNumber(1500)).toBe("1.5K"));
   it("formats millions as M", () => expect(formatNumber(2_000_000)).toBe("2.0M"));
   it("returns raw for small numbers", () => expect(formatNumber(500)).toBe("500"));
+});
+
+describe("formatDate", () => {
+  // Deliberately no "Z" and midday local: the formatter renders in local time,
+  // so a UTC-midnight input would shift a day in some zones and make this flaky.
+  it("formats an ISO date", () => expect(formatDate("2026-03-09T12:00:00")).toBe("Mar 9, 2026"));
+  it("renders null as Never", () => expect(formatDate(null)).toBe("Never"));
+  it("renders undefined as Never", () => expect(formatDate(undefined)).toBe("Never"));
+  it("renders an empty string as Never", () => expect(formatDate("")).toBe("Never"));
 });
 
 describe("getStatusColor", () => {

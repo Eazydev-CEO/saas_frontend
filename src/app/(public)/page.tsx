@@ -7,8 +7,12 @@ const features = [
   { icon: Key, title: "API key management", desc: "Generate, rotate, and revoke API keys with plan-based limits and usage tracking." },
   { icon: Layers, title: "Subscription tiers", desc: "Free, Pro, and Enterprise plans with quota enforcement and automatic expiry handling." },
   { icon: Clock, title: "Rate limiting", desc: "Redis-backed, plan-scoped rate limiting. Different buckets per tier, per minute." },
-  { icon: Zap, title: "Production ready", desc: "Dockerized, Celery workers, PostgreSQL, Redis, Nginx. Deploy in minutes." },
+  { icon: Zap, title: "Container ready", desc: "Dockerized, with Celery workers, PostgreSQL, Redis, and Nginx defined in compose." },
 ];
+
+// The API docs are served by the backend, not by this app, so the link is built
+// from the same base URL the API client uses.
+const apiDocsUrl = `${(process.env.NEXT_PUBLIC_API_URL ?? "http://127.0.0.1:8001/api/v1").replace("/api/v1", "")}/api/docs/`;
 
 export default function LandingPage() {
   return (
@@ -22,7 +26,7 @@ export default function LandingPage() {
           <span className="font-semibold">SaaS Platform</span>
         </div>
         <nav className="hidden md:flex items-center gap-6 text-sm">
-          <Link href="/features" className="text-muted-foreground hover:text-foreground transition-colors">Features</Link>
+          <a href="#features" className="text-muted-foreground hover:text-foreground transition-colors">Features</a>
           <Link href="/pricing" className="text-muted-foreground hover:text-foreground transition-colors">Pricing</Link>
           <Link href="/login" className="text-muted-foreground hover:text-foreground transition-colors">Sign in</Link>
           <Link href="/register" className="inline-flex items-center gap-1.5 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90 transition-colors">
@@ -49,14 +53,14 @@ export default function LandingPage() {
           <Link href="/register" className="inline-flex items-center gap-2 rounded-md bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground hover:bg-primary/90 transition-colors">
             Start for free <ArrowRight className="h-4 w-4" />
           </Link>
-          <Link href="/api/docs" className="inline-flex items-center gap-2 rounded-md border px-6 py-3 text-sm font-medium hover:bg-accent transition-colors">
+          <a href={apiDocsUrl} className="inline-flex items-center gap-2 rounded-md border px-6 py-3 text-sm font-medium hover:bg-accent transition-colors">
             View API docs
-          </Link>
+          </a>
         </div>
       </section>
 
       {/* Features */}
-      <section className="px-6 pb-24 max-w-5xl mx-auto">
+      <section id="features" className="scroll-mt-16 px-6 pb-24 max-w-5xl mx-auto">
         <div className="text-center mb-12">
           <h2 className="text-2xl md:text-3xl font-bold mb-3">Everything included</h2>
           <p className="text-muted-foreground">Built for developers who want to ship fast without cutting corners.</p>

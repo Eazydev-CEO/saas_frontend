@@ -40,7 +40,9 @@ export function Providers({ children }: { children: React.ReactNode }) {
           />
         </AuthProvider>
       </ThemeProvider>
-      <ReactQueryDevtools initialIsOpen={false} />
+      {/* Development only: this otherwise renders a floating widget over the
+          production UI and ships the devtools bundle to end users. */}
+      {process.env.NODE_ENV === "development" && <ReactQueryDevtools initialIsOpen={false} />}
     </QueryClientProvider>
   );
 }
