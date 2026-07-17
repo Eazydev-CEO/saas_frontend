@@ -4,6 +4,7 @@
 [![Next.js 15](https://img.shields.io/badge/next.js-15-000000.svg)](https://nextjs.org/)
 [![React 19](https://img.shields.io/badge/react-19-61DAFB.svg)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/typescript-5-3178C6.svg)](https://www.typescriptlang.org/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 A Next.js 15 dashboard for the [SaaS Backend API](https://github.com/Eazydev-CEO/saas-backend-api):
 JWT auth with automatic token refresh, subscription and API-key management, and
@@ -187,3 +188,9 @@ saas_frontend/
 ├── package.json
 └── .env.example
 ```
+
+---
+
+## License
+
+MIT — see [LICENSE](LICENSE).
